@@ -6,9 +6,12 @@ theme:
 nav:
   - Home: index.md
   - Setup: setup.md
-  - AI Pipeline: ai_pipeline_exercise.md
+  - Exercise 1 - AI Pipeline: ai_pipeline_exercise.md
 
 markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+
+
+#??? success "Solution"

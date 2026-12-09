@@ -221,3 +221,9 @@ If you encounter installation problems before the workshop:
 2. If you are still stuck, you can contact me via my email: aimee.freiberg{at}gmail.com. Send me detailed information of what is not working and I will try to help you. 
 
 Please complete the setup and tests before attending the workshop so you can get the most out of the workshop.
+
+# 8. Exercise Data 
+
+UPDATE LINK
+
+I have provided a small dataset for the workshop exercises. You can download it from [SwitchDrive](https://zenodo.org/record/1000000) (DOI: 10.5281/zenodo.1000000). The dataset contains images and annotations that we will use in the exercises, so it may need some time to download.
