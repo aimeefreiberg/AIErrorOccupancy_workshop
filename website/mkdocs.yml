@@ -1,0 +1,14 @@
+site_name: Camera Trap AI Workshop
+
+theme:
+  name: material
+
+nav:
+  - Home: index.md
+  - Setup: setup.md
+  - AI Pipeline: ai_pipeline_exercise.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
