@@ -14,4 +14,3 @@ markdown_extensions:
   - pymdownx.superfences
 
 
-#??? success "Solution"

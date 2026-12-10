@@ -4,8 +4,8 @@ The goal of this exercise is to develop a simple AI training pipeline that can b
 
 1. analyze the images using megadetector
 2. filter the images and generate crops from the megadetector results
-3. split the data into training and validation and test sets
-4. train a species classifier using the training set
+3. split the data into training, validation and test sets
+4. train a species classifier
 5. evaluate the performance of the classifier on the  test set
 
 If you are finished with the exercise, you can try to improve the pipeline by adding some additional steps. Some suggestions for improvements are provided at the end of the exercise.
@@ -15,7 +15,7 @@ If you are finished with the exercise, you can try to improve the pipeline by ad
 1. Activate the conda environment that you created during the setup in a bash terminal and activate python:
 
 ```bash
-conda activate ENVIRONMENT NAME
+conda activate ISEC_Workshop
 python3
 ```
 
@@ -41,6 +41,22 @@ Megadetector has extensive documentation for [processing](https://megadetector.r
     ```
     which you can find in the "processing" documentation listed above.
 
+??? success "Solution"
+
+    ```python
+    #extract image names, and give folder where they are stored
+    filenames = img_path + "/" + images["image"].values
+
+    #run Megadetector
+    results = load_and_run_detector_batch( "MDV5A", filenames, quiet=True)
+
+    #optionally, you can save them in a file
+    outputName = f"{results_dir}/MDClassification.json"
+    write_results_to_file(results, outputName, relative_path_base=img_path, detector_file="MDV5A")
+    print("output saved to", outputName)
+    ```
+
+
 2. Inspect the results of all images using accuracy, precision, recall, and F1 score. Check how they change depending on the confidence threshold you use to filter. 
 
 ??? hint "Hint 1 using megadetector functions"
@@ -49,11 +65,16 @@ Megadetector has extensive documentation for [processing](https://megadetector.r
     ```python
     ```
 
+??? success "Solution"
+
 ??? hint "Hint 1 writing your own functions"
 
      
     ```python
     ```
+
+??? success "Solution"
+
 
 3. Do the same statistics but now per species. Can you find differences in performance between species? Are there any patterns ? 
 
@@ -69,7 +90,7 @@ Megadetector has extensive documentation for [processing](https://megadetector.r
     ```python
     ```
 
-3. Inspect some of the boxes visually to get a sense for the data, especially if megadetector misclassified the image. There is an existing function in megadetector for this purpose. Are there any issues with the bounding boxes? Are there any patterns in the bounding boxes that may cause an issue when training the species classifier later?
+4. Inspect some of the boxes visually to get a sense for the data, especially if megadetector misclassified the image. There is an existing function in megadetector for this purpose. Are there any issues with the bounding boxes? Are there any patterns in the bounding boxes that may cause an issue when training the species classifier later?
 
 ??? hint "Hint 1"
 
