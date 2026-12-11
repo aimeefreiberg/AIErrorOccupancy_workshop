@@ -4,9 +4,9 @@
 
 import pandas as pd
 
-###
-image_file = "/home/aimee/Documents/AIErrorOccupancy_workshop/data/NCT_species_tags.csv"
-allTaggedImages = pd.read_csv(image_file, sep=",")
+### get species tags
+
+allTaggedImages = pd.read_csv("/home/aimee/Documents/AIErrorOccupancy_workshop/data/NCT_species_tags.csv")
 
 
 ###keep only tags from specific species
@@ -34,9 +34,24 @@ species = ["vegetation",
 "spotted hyena",
 "western-guereza",
 "eastern giant eland antelope",
-"defassa waterbuck"]
+"defassa waterbuck", 
+"other"]
+
+
+
+img_path = "/ctData/ct_data/ct_newOrganization/"
 
 allTaggedImages = allTaggedImages[allTaggedImages["tag"].isin(species)]
+
+allTaggedImages["fullPath"] = img_path + allTaggedImages["Folder"] + allTaggedImages["image"]
+
+allTaggedImages["exists"] = allTaggedImages["fullPath"].apply(os.path.isfile)
+
+print(f"Total missing files: {(~allTaggedImages['exists']).sum()}")
+
+allTaggedImages = allTaggedImages[allTaggedImages["exists"]].copy()
+
+allTaggedImages.drop(columns="exists", inplace=True)
 
 import numpy as np
 
@@ -76,21 +91,31 @@ print(location_counts)
 #############
 
 ### copy the images into a folder
-
 import shutil
-copyFolder  = "/home/aimee/ownCloud/AIErrorOccupancy_workshop"
+import os
+copyFolder  = "/home/aimee/ownCloud/AIErrorOccupancy_workshop/Images"
 
 filenames = img_path + selection["Folder"].values + selection["image"].values
+
+os.path.isfile(filenames[0])
+
+wrongFiles = 0
+for src in filenames:
+    if not os.path.isfile(src):
+        print(f"File not found: {src}")
+        wrongFiles += 1
+
+print(f"Total missing files: {wrongFiles}")
+
 for src in filenames:
     shutil.copy2(src, copyFolder)
 
-selection = selection[selection["image"] != bad_image]
 
 ##### remove non-essential columns
 
 selection = selection.drop(columns=["time", "Folder"])
 
-
+selection = selection.drop(columns=["fullPath"])
 ### add locatio info
 
 import ast
@@ -120,14 +145,16 @@ selection["image_num"] = (
     selection.groupby(["location", "session"])
     .cumcount()
     .add(1)
+    .astype("int64")
 )
+
 
 selection["new_image_name"] = (
     selection["location"]
     + "_"
     + selection["session"].str.replace("/", "_", regex=False)
     + "_image_"
-    + selection["image_num"].astype(str)
+    + selection["image_num"].astype(str) +  ".JPG"
 )
 
 ### rename files 
@@ -160,5 +187,5 @@ selection.to_csv("/home/aimee/Documents/AIErrorOccupancy_workshop/data/ai_pipeli
 
 ### drop image if there is an issue
 selection = selection[
-    selection["new_image_name"] != "location_189_session_158_image_1.JPG"
+    selection["image"] != "SEASONXXX2013_dry_seasonXXXLOCATIONXXX5.776532N_23.573191E_dlg_tog_pag_1XXXDATEXXX2014-02-04_to_2014-02-08XXXIMAGEXXXEK000127.JPG"
 ]
