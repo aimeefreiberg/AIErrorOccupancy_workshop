@@ -12,16 +12,16 @@ If you are finished with the exercise, you can try to improve the pipeline by ad
 
 ## Step 0: load data
 
-1. Activate the conda environment that you created during the setup in a bash terminal and activate python:
+-  Activate the conda environment that you created during the setup in a bash terminal and activate python:
 
 ```bash
 conda activate ISEC_Workshop
 python3
 ```
 
-2. load the file "ai_pipelineImages.csv" that contains the images names and tags into a pandas dataframe. You can find it in the 'Images' folder in the [switch drive](https://drive.switch.ch/index.php/s/Ysdo4SBwm7KcLKP). All results that I refer to later can also be found there. 
+-  load the file "ai_pipelineImages.csv" that contains the images names and tags into a pandas dataframe. You can find it in the 'Images' folder in the [switch drive](https://drive.switch.ch/index.php/s/Ysdo4SBwm7KcLKP). All results that I refer to later can also be found there. 
    
-4. Set a variable to the path where you want to save the outputs.
+- Set a variable to the path where you want to save the outputs.
 
 Now you should have all the data that you need to start the exercise. You can now start developing your AI training pipeline.
 
@@ -30,7 +30,7 @@ Now you should have all the data that you need to start the exercise. You can no
 Megadetector has extensive documentation for [processing](https://megadetector.readthedocs.io/en/latest/detection.html) where you can find more information about the functions and their parameters. Megadetector also has many [post processing functions](https://megadetector.readthedocs.io/en/latest/postprocessing.html) that may be useful for your analysis. Additionally, there are also functions for [visualization](https://megadetector.readthedocs.io/en/latest/visualization.html).
 
 
-1. run megadetector on all images. If you wish you can save the results to a file in your output directory. 
+- run megadetector on all images. If you wish you can save the results to a file in your output directory. 
 
 
 ```python
@@ -78,7 +78,7 @@ pseudoResults = [{'file': 'img_1', 'detections': [{'category': '2', 'conf': 0.00
     You can find the output file for the given dataset in "Step1_output/MDClassification.json". You will have to read it in as a python dictionary and can then continue to work on the next exercises. Then extract the "images" as list of dictionaries. 
 
 
-1. Inspect the results of all images using accuracy, precision, recall, and F1 score. Check how they change depending on the confidence threshold you use to filter. 
+- Inspect the results of all images using accuracy, precision, recall, and F1 score. Check how they change depending on the confidence threshold you use to filter. 
 
 ??? hint "Hint 1"
 
@@ -156,7 +156,7 @@ pseudoResults = [{'file': 'img_1', 'detections': [{'category': '2', 'conf': 0.00
     
     You can find the generated plot under "Step1_output/md_threshold_metrics.json". 
 
-1. Do the same statistics but now per species. Can you find differences in performance between species? Are there any patterns ? 
+- Do the same statistics but now per species. Can you find differences in performance between species? Are there any patterns ? 
 
 ??? success "Solution"
 
@@ -233,7 +233,7 @@ pseudoResults = [{'file': 'img_1', 'detections': [{'category': '2', 'conf': 0.00
 
 ### Optional
 
-4. Inspect some of the boxes visually to get a sense for the data, especially if megadetector misclassified the image. There is an existing function in megadetector for this purpose. Are there any issues with the bounding boxes? Are there any patterns in the bounding boxes that may cause an issue when training the species classifier later?
+- Inspect some of the boxes visually to get a sense for the data, especially if megadetector misclassified the image. There is an existing function in megadetector for this purpose. Are there any issues with the bounding boxes? Are there any patterns in the bounding boxes that may cause an issue when training the species classifier later?
 
 For this, you can use the function
 
@@ -268,9 +268,9 @@ from megadetector.visualization.visualization_utils import draw_bounding_boxes_o
 
 ## Step 2: generate crops
 
-1. Use the previous results of megadetector and filter the images using your preferred confidence threshold.
+- Use the previous results of megadetector and filter the images using your preferred confidence threshold.
 
-2. For the accepted megadetector results, generate crops of the images using the bounding boxes provided by megadetector. Save the crops in a folder in your output directory. To use them later for training, you need to save information about the crops in a pandas data frame.
+- For the accepted megadetector results, generate crops of the images using the bounding boxes provided by megadetector. Save the crops in a folder in your output directory. To use them later for training, you need to save information about the crops in a pandas data frame.
 The data frame should contain the following information: 
 
 | crop_name        | location   | session   | tag        |
@@ -407,7 +407,9 @@ crop_df = create_crops(MDresults,imageDataframe,image_folder,output_folder_for_c
     )
     ```
 
+??? warning "Results"
 
+    You can find the crops in the folder "Step2_output/crops. IMPORTANT ADD FILE AS WHELL WHEN YOU RUN AGAIN
 
 
 
@@ -416,7 +418,7 @@ crop_df = create_crops(MDresults,imageDataframe,image_folder,output_folder_for_c
 
 Now that you have the crops and the information about them in a pandas data frame, you can split the data into training, validation, and test sets. Consider important factors when splitting the data, so when you test your model you don't get biased results. 
 
-1. first we will make a simple split where we split by session with 80% training and 10% each in validation and testing. We don't consider any other factors. Use the function
+- first we will make a simple split where we split by session with 80% training and 10% each in validation and testing. We don't consider any other factors. Use the function
 
 ```python
 import numpy as np
@@ -462,7 +464,7 @@ def simple_split(
                                     )
     ```
 
-2. Inspect how many images you have in each set and how many images you have per species. Are there any issues with the data split?
+- Inspect how many images you have in each set and how many images you have per species. Are there any issues with the data split?
 
 ??? success "solution"
 
@@ -484,7 +486,7 @@ def simple_split(
     print(species_split)
     ```
 
-3. Now due to issues seen in the first splitter, we will be a bit more clever and introduce two conditions. Every species must be represented in every set of of the split and they should try to be split as close as possible to the given split fractions. This will give more even splitting allowing us to train and evaluate every species. Then inspect how the images were split, the same way you did for the simple splitting function. Save the split dataframe into a file. 
+- Now due to issues seen in the first splitter, we will be a bit more clever and introduce two conditions. Every species must be represented in every set of of the split and they should try to be split as close as possible to the given split fractions. This will give more even splitting allowing us to train and evaluate every species. Then inspect how the images were split, the same way you did for the simple splitting function. Save the split dataframe into a file. 
 
 The algorithm is a simple greedy algorithm. Where it first assigns the sessions of the species that have the fewest sessions, as their assignment is consequential. It will then iteratively assign the other species to the sets to allow for the most balanced split.  
 
@@ -666,8 +668,7 @@ def greedy_species_split(
 
 Due to time constraints, I have provided support functions in "Step4_output/support_functions.py". Load them into your python to run the next steps. 
 
-
-1. Load your dataframe that has the split information. For training an AI model, you need to trainslate the tags from string to numbers. Create a new column "tag_id" that holds the numeric tag. After, split the 3 different sets into 3 different datafames "train_split, val_split, test_split"
+- Load your dataframe that has the split information. For training an AI model, you need to trainslate the tags from string to numbers. Create a new column "tag_id" that holds the numeric tag. After, split the 3 different sets into 3 different datafames "train_split, val_split, test_split"
 
 ??? success "Solution"
 
@@ -683,7 +684,7 @@ Due to time constraints, I have provided support functions in "Step4_output/supp
     test_split = greedy_split_data[greedy_split_data["split"] == "test"].copy()
     ```
 
-2. Load the "Step4_output/config.yml" file. This is used to save training configurations for the model training. You can use the support function "parse_config_file"
+- Load the "Step4_output/config.yml" file. This is used to save training configurations for the model training. You can use the support function "parse_config_file"
 
 ??? success "Solution"
 
@@ -693,9 +694,9 @@ Due to time constraints, I have provided support functions in "Step4_output/supp
     ```
 
 
-3. now we need to format the data correctly so we can use it for training. The support function "generate_training_input" will do this for you. It returns an array for each: training images, validation images,training labels, validation labels, list of all species as strings, list of all species as numbers. 
+- Now we need to format the data correctly so we can use it for training. The support function "generate_training_input" will do this for you. It returns an array for each: training images, validation images,training labels, validation labels, list of all species as strings, list of all species as numbers. 
 
-4. Do the same thing for the test data with the support function "generate_training_input". It returns an array of training images and an array of their labels
+- Do the same thing for the test data with the support function "generate_training_input". It returns an array of training images and an array of their labels
 
 ??? success "Solution"
 
@@ -708,7 +709,7 @@ Due to time constraints, I have provided support functions in "Step4_output/supp
 
     ```
 
-5. Now you need to load the model architecture. The model architecture I am having you train is an "efficientnet_b3". They are relatively small models with good performance. 
+- Now you need to load the model architecture. The model architecture I am having you train is an "efficientnet_b3". They are relatively small models with good performance. 
 
 ```python
 import timm
@@ -722,7 +723,7 @@ timm_model = timm.create_model(
 timm_model.reset_classifier(num_classes=len(species_numbers), global_pool="avg")
 ```
 
-6. as an initial test, predict the images with the model before we have trained it. Use the support function predict_dataset. Then look at how the model performs.
+- as an initial test, predict the images with the model before we have trained it. Use the support function predict_dataset. Then look at how the model performs.
 
 ```python
 from sklearn.metrics import classification_report
@@ -769,28 +770,31 @@ plt.savefig(results_dir + "/confusion_matrix_no_train.png", dpi=300, bbox_inches
 
 How does the model perform without training ? 
 
-6. We now want to train the model. For this you can use the support function "train_model". How does the validation score change during the epochs ? 
+- We now want to train the model. For this you can use the support function "train_model". How does the validation score change during the epochs ? You can run predictions on the test set again to see if there are imrovements. 
 
 ??? success "Solution"
 
     train_model = train_model(timm_model,train_imgs,train_labels,val_imgs,val_labels,train_cfg)
 
-Because of time constraints, you will not be able to train the model enough to get a decent performance. Therefore I will provide you with the same model that you started training, which I have trained for an additional 16 hours with ~630 000 image crops. You can see the result of the training on test data in the files "Step4_output/short_train_report.txt" and "Step4_output/confusionmatrix.png"
+Because of time constraints, you will not be able to train the model enough to get a decent performance. Therefore I will provide you with the same model that you started training, which I have trained for an additional 16 hours with ~630 000 image crops. You can see the result of the training on test data in the files "Step4_output/short_train_report.txt" and "Step4_output/short_train_confusionmatrix.png"
 
-7. See how performance changes if you calculate them per species or over all images. Are there any patterns in the performance of the classifier? Are there any species that are more difficult to classify than others? 
-8. Looking at the confusionmatrix, are there any patterns in the confusion matrix? Are there any species that are more likely to be confused with others? Why may that be the case? 
+- See how performance changes if you calculate them per species or over all images. Are there any patterns in the performance of the classifier? Are there any species that are more difficult to classify than others? 
+- Looking at the confusionmatrix, are there any patterns in the confusion matrix? Are there any species that are more likely to be confused with others? Why may that be the case? 
 
-Finally, I will provide you with a model that I have trained for 32 hours with 5 times the data as the previous model. 
+Finally, I will provide you with a model that I have trained for 32 hours with 5 times the data as the previous model. You can see the result of the training on test data in the files "Step4_output/long_train_report.txt" and "Step4_output/long_train_confusionmatrix.png"
 
-9. How has the performance of the model changed with more data and longer training? 
+- How has the performance of the model changed with more data and longer training? 
     
+- For more in depth understanding, it is always a good idea to inspect the images that were misclassified. This may give you some insight into why the model is misclassifying certain species or images. You can find some misclassified images in "step4/wrongClassifications". Look at them and think about why they were missclassified. 
+
+## Optional
+- Do you think of any other factors about the data that may influence performance of the model ? Could they lead to a bias? 
+
+??? hint "Hint 1"
+
+    Habitat type and time of day have an affect, as well as the position and angle of the camera trap. 
 
 
-## Step 5: evaluate the species classifier
-
-1. For more in depth understanding, it is always a good idea to inspect the images that were misclassified. This may give you some insight into why the model is misclassifying certain species or images. 
-
-2. You can also invest some time to inspect if there are other factors besides species that make classification more difficult. Some options may be the location or time of day.
 
 
 # Pipeline improvements
@@ -805,23 +809,47 @@ As a first approach, I would suggest using a simple random sampling strategy. Yo
 
 ??? hint "Hint 1"
 
-    you can filter get the images for specific species using 
+    You first need to calulate the classweights, where the species with the least training images have the highest weight. I calculate the weight by 1/sqt(num_training_images). These sample weights can then be used in the WeightedRandomSampler.
+
+??? success "Solution"
+
     ```python
+    from collections import Counter
+    from torch.utils.data import WeightedRandomSampler
+
+    def create_sampler(train_labels,config):
+        label_counts = Counter(train_labels)
+        class_weights = {cls: 1.0 / np.sqrt(count) for cls, count in label_counts.items()}
+        sample_weights = np.array([class_weights[label] for label in train_labels])
+        sample_weights = torch.DoubleTensor(sample_weights)
+        sampler = WeightedRandomSampler(
+            weights=sample_weights,
+            num_samples=20, #how many images per species should be shown each epoch
+            replacement=True #choose a new set of images per species every epoch
+        )
+        return sampler
     ```
 
 ## Improvement B: Data augmentation
 
-Even if the model sees the same number of images for each species, for rare species there may be a lack of diversity in the images. This can be a problem for the model, as it may not learn to generalize well to new images. To improve the performance of the classifier, you can use data augmentation techniques to generate new images from the existing ones. This can be done by applying random transformations to the images, such as rotation, flipping, and scaling. 
+Even if the model sees the same number of images for each species, for rare species there may be a lack of diversity in the images. This can be a problem for the model, as it may not learn to generalize well to new images. To improve the performance of the classifier, you can use data augmentation techniques to generate new images from the existing ones. This can be done by applying random transformations to the images. What data augmentations do you think would help perfom the model better?  
 
 
-??? hint "Hint 1"
+??? hint "Examples"
 
-    you can filter get the images for specific species using 
+    Some common examples are: rotation, grayscale conversion or blurring the image
 
-    ```python
-    test
-    ```
+??? success "Solution"
+
+    -   Random resized cropping, horizontal flips, slight rotations (± 10°–15°), and affine scaling help models generalize across animals captured at different distances and angles. Avoid vertical flips, as upside-down animals do not occur naturally in camera trap frames.
+    - Color jitter (brightness, contrast, saturation, hue), random grayscale conversion (to bridge the domain gap between daytime RGB and nighttime infrared images), and random gamma adjustments simulate harsh sunlight, shadows, and overexposure from the camera trap flash. 
+    - Random Erasing / Cutout are heavily used to simulate animals partially obscured by foliage, tall grass, or frame edges, while forcing the network to focus on the animal rather than the static background.
+    - Gaussian blur, motion blur (for fast-moving animals), and additive Gaussian noise replicate fog, rain, or low-light sensor grain.
 
 ## Improvement C: Data Splitting
 
-As we split the data into the 3 sets grouped by either time or location, perfomance may be very biased based on which group of images lands in which set. This may also be causes be some groups having many more images than others. To see the effect, use different subsets of the data from the ones before and see how the performance changes. 
+As we split the data into the 3 sets grouped by either time or location, perfomance may be very biased based on which group of images lands in which set. This may also be causes be some groups having many more images than others. To see the effect, I have provided 3 confusionmatrixes where the same model predicted 3 different test sets. You can find them in "Step4_output/differentTestSets". Are there any major differences ? 
+
+??? success "Solution"
+
+    What data is in the test set can have a huge impact, especially if you don't have a lot of data. The images in the test set may look very different from the ones during training. Or you can be unlucky and they are of really bad quality or the animal is only partially visible. Thats why it is important to visually inspect some images where the classifier was wrong. 
