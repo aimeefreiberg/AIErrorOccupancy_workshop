@@ -1,0 +1,19 @@
+#### env covariates
+
+
+### z 
+
+###alpha 
+
+\alpha_s = 
+
+## v
+
+v_{cs} \sim Beta(\alpha_{cs}, \sum_{m=s+1}^{S} \alpha_{cm}) 
+
+## pi
+
+\pi_{cs} = stickbreak(v_c)
+
+## s 
+s_{ci} = Multinomial(\pi_{cs})
