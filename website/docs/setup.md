@@ -6,9 +6,11 @@ If you have access to a cluster, you can also set up the environment there. The 
 
 ---
 
+# For the morning workshop:
+
 # 1. Install Miniconda
 
-We recommend using **Miniconda** to manage Python environments. I have created a conda environment for the workshop that contains all the necessary packages. To install the provided environment, you will need to install Miniconda first.
+I recommend using **Miniconda** to manage the Python environment. I have created a conda environment for the workshop that contains all the necessary packages. To install the provided environment, you will need to install Miniconda first.
 
 
 1. [Download Miniconda](https://www.anaconda.com/download/success) for your operating system
@@ -76,10 +78,9 @@ This may take several minutes and will install all needed packages.
 Activate the environment:
 
 ```bash
-conda activate ADJUST NAME
+conda activate ISEC_Workshop
 ```
 
-Replace `camtrapai` with the environment name specified in `environment.yml` if it differs.
 
 Verify that Python is available:
 
@@ -89,52 +90,31 @@ python --version
 
 ---
 
+
+# For the afternoon exercises: 
+
 # 6. Install a C++ Compiler
 
-ADJUST THIS PART: IDK THE OFFICIAL WAY TO INSTALL COMPILERS ON DIFFERENT OS. The afternoon workshop exercises involve compiling and running C++ code.
-
-The afternoon workshop exercises involve compiling and running C++ code.
+The afternoon workshop exercises involve compiling and running C++ code using CMake.
 
 ## Windows
 
-Install: ASK PAUL HOW TO INSTALL ? 
+Install MSYS2:
 
-### Option A (recommended)
+https://www.msys2.org/
 
-Visual Studio Community
+Open the UCRT64 terminal and install GCC, CMake and Make:
 
-Download:
-
-https://visualstudio.microsoft.com/downloads/
-
-During installation select:
-
-- Desktop development with C++
-- MSVC compiler tools
-- CMake tools
-
-After installation, open:
-
-```text
-Developer PowerShell for Visual Studio
+```bash
+pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-make
 ```
 
 Verify installation:
 
 ```bash
-cl
-```
-
-### Option B
-
-MSYS2:
-
-https://www.msys2.org/
-
-Install GCC:
-
-```bash
-pacman -S mingw-w64-ucrt-x86_64-gcc
+g++ --version
+cmake --version
+mingw32-make --version
 ```
 
 ---
@@ -142,17 +122,21 @@ pacman -S mingw-w64-ucrt-x86_64-gcc
 ## macOS
 
 Install Apple's command line tools:
-
 ```bash
 xcode-select --install
 ```
 
-Verify installation:
-
+Install CMake using Homebrew:
 ```bash
-clang++ --version
+brew install cmake
 ```
 
+Verify installation:
+```bash
+clang++ --version
+cmake --version
+make --version
+```
 ---
 
 ## Linux
@@ -161,54 +145,39 @@ Ubuntu/Debian:
 
 ```bash
 sudo apt update
-sudo apt install build-essential
+sudo apt install build-essential cmake
 ```
 
 Verify installation:
-
 ```bash
 g++ --version
+cmake --version
+make --version
 ```
-
 ---
 
-# 7. To Test C++ Compilation
+## Compile the workshop tool
 
-Create a file named `test.cpp`:
+Once the compiler and build tools are installed, download the bitbucket repository [Leopard](https://bitbucket.org/wegmannlab/leopard/src/master/). 
 
-```cpp
-#include <iostream>
-
-int main() {
-    std::cout << "Hello workshop!" << std::endl;
-    return 0;
-}
-```
-
-Compile it:
+Navigate to the project directory with
 
 ```bash
-g++ test.cpp -o test
+ cd Leopard
 ```
 
-Run it:
+
+and run:
 
 ```bash
-./test
+mkdir build
+cd build
+cmake ..
+make
 ```
 
-Expected output:
+Note: On Windows with MSYS2, use mingw32-make instead of make.
 
-```text
-Hello workshop!
-```
-
-Windows users with Visual Studio can instead run:
-
-```bash
-cl test.cpp
-test.exe
-```
 
 ---
 
@@ -224,6 +193,4 @@ Please complete the setup and tests before attending the workshop so you can get
 
 # 8. Exercise Data 
 
-UPDATE LINK
-
-I have provided a small dataset for the workshop exercises. You can download it from [SwitchDrive](https://zenodo.org/record/1000000) (DOI: 10.5281/zenodo.1000000). The dataset contains images and annotations that we will use in the exercises, so it may need some time to download.
+I have provided a small dataset for the workshop exercises. You can download it from [SwitchDrive](https://drive.switch.ch/index.php/s/Ysdo4SBwm7KcLKP). The dataset contains images and plots that we will use in the exercises, so it may need some time to download. 
