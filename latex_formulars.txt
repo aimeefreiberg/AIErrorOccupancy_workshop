@@ -5,7 +5,13 @@
 
 ###alpha 
 
-\alpha_s = 
+\alpha_s = \phi' //if no kappa
+
+\alpha_{cs} =
+\begin{cases}
+\phi' & \text{if } z = 1 \\
+\phi' \kappa  & \text{if } z = 0
+\end{cases}
 
 ## v
 
