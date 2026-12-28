@@ -103,7 +103,7 @@ for numImgs in "${imagesPerLocation[@]}"; do
             --numThreads 8
         # INFERENCE 2: LEARN ALL PARAMETERS
         "${pathTotool}/leopard" infer \
-            --out "${outputFolder}/${runName}_errorIgnored" \
+            --out "${outputFolder}/${runName}_errorLearned" \
             --species "${outputFolder}/${runName}speciesNames.txt" \
             --locations "${outputFolder}/${runName}simulated_location_covariates.csv" \
             --images "${outputFolder}/${runName}simulated_image_covariates.csv" \
@@ -113,7 +113,7 @@ for numImgs in "${imagesPerLocation[@]}"; do
             --numThreads 8
         # PERFORMANCE METRICS
         zPostKnown="${outputFolder}/${runName}_sSet_statePosteriors.txt"
-        zPostErrorIgnored="${outputFolder}/${runName}_errorIgnored_statePosteriors.txt"
+        zPostErrorIgnored="${outputFolder}/${runName}_errorLearned_statePosteriors.txt"
         result=$(python3 "${pathToScript}calcPerformanceMetrics.py" \
             -K "$zPostKnown" \
             -U "$zPostErrorIgnored")

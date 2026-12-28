@@ -40,7 +40,8 @@ This simulation command will simulate 60 locations with your chosen number of im
 cd build
 
 #define where you wish the output to be stored
-outputFolder ="outputFolder/"
+outputFolder="path/to/outputFolder"
+mkdir $outputFolder
 
 errorRate=0.2 #your chosen error rate
 numImgs=150 #your chosen number of images per location

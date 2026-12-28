@@ -103,7 +103,7 @@ for numImgs in "${imagesPerLocation[@]}"; do
             --numThreads 4
         # INFERENCE 2: IGNORE CLASSIFICATION ERRORS, LEARN KAPPA
         "${pathTotool}/leopard" infer \
-            --out "${outputFolder}/${runName}_errorIgnored" \
+            --out "${outputFolder}/${runName}_kappa" \
             --species "${outputFolder}/${runName}speciesNames.txt" \
             --locations "${outputFolder}/${runName}simulated_location_covariates.csv" \
             --images "${outputFolder}/${runName}simulated_image_covariates.csv" \
@@ -137,7 +137,7 @@ for numImgs in "${imagesPerLocation[@]}"; do
             --numThreads 4
         # PERFORMANCE METRICS
         zPostKnown="${outputFolder}/${runName}_sSet_statePosteriors.txt"
-        zPostErrorIgnored="${outputFolder}/${runName}_errorIgnored_statePosteriors.txt"
+        zPostErrorIgnored="${outputFolder}/${runName}_kappa_statePosteriors.txt"
         result=$(python3 "${pathToScript}calcPerformanceMetrics.py" \
             -K "$zPostKnown" \
             -U "$zPostErrorIgnored")
