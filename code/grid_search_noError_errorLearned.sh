@@ -97,8 +97,6 @@ for numImgs in "${imagesPerLocation[@]}"; do
             --epsilon "$epsilonSimulated" \
             --r.update false \
             --r "$baseParamSimulated" \
-            --z.update false \
-            --z "$baseParamSimulated" \
             --fixedSeed 1 \
             --numThreads 8
         # INFERENCE 2: LEARN ALL PARAMETERS

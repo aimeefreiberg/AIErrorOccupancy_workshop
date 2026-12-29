@@ -68,10 +68,6 @@ runName="errorRate_${errorRate}_numImgs_${numImgs}"
 First, you will run the occupancy model setting s to the truth. This simulates the case that all data was labelled without errors. The output will be stored in the folder you specified above. Due to the model we are running being more than an simple occupancy model, we have to turn off the inference of some parameters.
 
 ```bash
-
-baseParamSimulated="${outputFolder}/${runName}_simulated.txt"
-betaErrSimulated="${outputFolder}/${runName}_beta_err_simulated.txt"
-epsilonSimulated="${outputFolder}/${runName}_epsilon_simulated.txt"
 sSimulated="${outputFolder}/${runName}_s_simulated.txt"
 
 ./leopard infer \
@@ -85,30 +81,23 @@ sSimulated="${outputFolder}/${runName}_s_simulated.txt"
             --s "$sSimulated" \
             --logK.update false \ #everthing below turns off error modelling
             --kappa "0.00001" \
-            --p_err.update false \
-            --p_err "$baseParamSimulated" \
-            --gamma_err.update false \
-            --gamma_err "$baseParamSimulated" \
-            --err_mu.update false \
-            --err_mu "$baseParamSimulated" \
-            --err_var0.update false \
-            --err_var0 "$baseParamSimulated" \
-            --err_var1.update false \
-            --err_var1 "$baseParamSimulated" \
-            --beta_slope_err.update false \
-            --beta_slope_err "$betaErrSimulated" \
-            --mu.update false \
-            --mu "$baseParamSimulated" \
-            --sigma2.update false \
-            --sigma2 "$baseParamSimulated" \
-            --beta_intercept_err.update false \
-            --beta_intercept_err "$betaErrSimulated" \
-            --epsilon.update false \
-            --epsilon "$epsilonSimulated" \
-            --r.update false \
-            --r "$baseParamSimulated" \
-            --fixedSeed 1 \ #a fixed seed allows reproducibility but is not mandatory 
-            --numThreads 4 #you can run the model with several threads in parallel to speed up the inference, only do this if you think your computer can handle it. If you are unsure, just use 1 thread.
+            --turnOffErrorModel
+
+
+./leopard infer \
+            --out "${outputFolder}/${runName}_sSet" \
+            --species "${outputFolder}/${runName}speciesNames.txt" \
+            --locations "${outputFolder}/${runName}simulated_location_covariates.csv" \
+            --images "${outputFolder}/${runName}simulated_image_covariates.csv" \
+            --confmatrix "${outputFolder}/${runName}simulated_confusionmatrix.csv" \
+            --emptyClass "vegetation" \
+            --s "$sSimulated" \
+            --logK.update false \
+            --kappa "0.00001" \
+            --turnOffErrorModel \
+            --numThreads 4 
+            
+            #you can run the model with several threads in parallel to speed up the inference, only do this if you think your computer can handle it. If you are unsure, just use 1 thread.
 ```
 
 ### running the occupancy model ignoring classification errors
@@ -116,7 +105,7 @@ sSimulated="${outputFolder}/${runName}_s_simulated.txt"
 As the next step, you will run the occupancy the same way, with the difference being that s is not fixed to the truth but set to the simulated data with classification errors.
 
 ```bash
-
+# --ignoreError interprets the data with errors as truth
 ./leopard infer \
             --out "${outputFolder}/${runName}_errorIgnored" \
             --species "${outputFolder}/${runName}speciesNames.txt" \
@@ -124,32 +113,10 @@ As the next step, you will run the occupancy the same way, with the difference b
             --images "${outputFolder}/${runName}simulated_image_covariates.csv" \
             --confmatrix "${outputFolder}/${runName}simulated_confusionmatrix.csv" \
             --emptyClass "vegetation" \
-            --ignoreError true \ # this interprets the data as truth
-            --s.update false \
-            --logK.update false \ #everthing below turns off error modelling
-            --kappa "0.00001" \ 
-            --p_err.update false \
-            --p_err "$baseParamSimulated" \
-            --gamma_err.update false \
-            --gamma_err "$baseParamSimulated" \
-            --err_mu.update false \
-            --err_mu "$baseParamSimulated" \
-            --err_var0.update false \
-            --err_var0 "$baseParamSimulated" \
-            --err_var1.update false \
-            --err_var1 "$baseParamSimulated" \
-            --beta_slope_err.update false \
-            --beta_slope_err "$betaErrSimulated" \
-            --mu.update false \
-            --mu "$baseParamSimulated" \
-            --sigma2.update false \
-            --sigma2 "$baseParamSimulated" \
-            --beta_intercept_err.update false \
-            --beta_intercept_err "$betaErrSimulated" \
-            --epsilon.update false \
-            --epsilon "$epsilonSimulated" \
-            --r.update false \
-            --r "$baseParamSimulated" \
+            --ignoreError true \ 
+            --logK.update false \ 
+            --kappa "0.00001" \
+            --turnOffErrorModel \
             --fixedSeed 1 \
             --numThreads 4
 ```
@@ -204,30 +171,8 @@ For this step, same as in part 1, you will simulate data with a chosen error rat
             --images "${outputFolder}/${runName}simulated_image_covariates.csv" \
             --confmatrix "${outputFolder}/${runName}simulated_confusionmatrix.csv" \
             --emptyClass "vegetation" \
-            --ignoreError true \ # this interprets the data as truth
-            --s.update false \ #kappa is now learned, the rest of the parameters are fixed to the truth
-            --p_err.update false \ 
-            --p_err "$baseParamSimulated" \
-            --gamma_err.update false \
-            --gamma_err "$baseParamSimulated" \
-            --err_mu.update false \
-            --err_mu "$baseParamSimulated" \
-            --err_var0.update false \
-            --err_var0 "$baseParamSimulated" \
-            --err_var1.update false \
-            --err_var1 "$baseParamSimulated" \
-            --beta_slope_err.update false \
-            --beta_slope_err "$betaErrSimulated" \
-            --mu.update false \
-            --mu "$baseParamSimulated" \
-            --sigma2.update false \
-            --sigma2 "$baseParamSimulated" \
-            --beta_intercept_err.update false \
-            --beta_intercept_err "$betaErrSimulated" \
-            --epsilon.update false \
-            --epsilon "$epsilonSimulated" \
-            --r.update false \
-            --r "$baseParamSimulated" \
+            --ignoreError true \ 
+            --turnOffErrorModel \
             --fixedSeed 1 \
             --numThreads 4
 ```

@@ -39,25 +39,13 @@ conda 25.x.x
 
 # 3. Download the Workshop Files
 
-Download the workshop repository from GitHub. You can either clone the repository using Git:
-
-```bash
-git clone git@github.com:aimeefreiberg/AIErrorOccupancy_workshop.git
-```
-
-or download the ZIP archive from [GitHub website](https://github.com/aimeefreiberg/AIErrorOccupancy_workshop) and extract it.
-
-Navigate to the workshop directory:
-
-```bash
-cd AIErrorOccupancy_workshop
-```
+I have provided a small dataset for the workshop exercises. You can download it from [SwitchDrive](https://drive.switch.ch/index.php/s/Ysdo4SBwm7KcLKP). The dataset contains images and plots that we will use in the exercises, so it may need some time to download. 
 
 ---
 
 # 4. Create the Workshop Environment
 
-The workshop repository contains a Conda environment file:
+The workshop folder contains a Conda environment file:
 
 ```text
 environment.yml
@@ -95,7 +83,7 @@ python --version
 
 # 6. Install a C++ Compiler
 
-The afternoon workshop exercises involve compiling and running C++ code using CMake.
+The afternoon workshop exercises involve compiling and running C++ code using CMake. This should also be installed in the Conda environment. 
 
 ## Windows
 
@@ -190,7 +178,3 @@ If you encounter installation problems before the workshop:
 2. If you are still stuck, you can contact me via my email: aimee.freiberg{at}gmail.com. Send me detailed information of what is not working and I will try to help you. 
 
 Please complete the setup and tests before attending the workshop so you can get the most out of the workshop.
-
-# 8. Exercise Data 
-
-I have provided a small dataset for the workshop exercises. You can download it from [SwitchDrive](https://drive.switch.ch/index.php/s/Ysdo4SBwm7KcLKP). The dataset contains images and plots that we will use in the exercises, so it may need some time to download. 
