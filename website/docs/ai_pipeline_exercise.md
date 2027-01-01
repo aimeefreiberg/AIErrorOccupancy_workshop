@@ -34,7 +34,7 @@ Megadetector has extensive documentation for [processing](https://megadetector.r
 
 
 ```python
-megadetector.detection.run_detector_batch.load_and_run_detector_batch(inputArgiments)
+megadetector.detection.run_detector_batch.load_and_run_detector_batch(inputArguments)
 ```
 
 which you can find in the "processing" documentation listed above. Use the model version "MDV5A"
@@ -60,8 +60,12 @@ pseudoResults = [{'file': 'img_1', 'detections': [{'category': '2', 'conf': 0.00
                                                             load_and_run_detector_batch,
                                                             write_results_to_file,
                                                             )
+    import pandas as pd
 
-    #extract image names, and give folder where they are stored
+    #and give folder where they are stored and load images
+    img_path="path/to/AIErrorOccupancy_workshop/Images
+    #load image file 
+    images = pd.read_csv(img_path + "/" + "ai_pipelineImages.csv")
     filenames = img_path + "/" + images["image"].values
 
     #run Megadetector
@@ -93,7 +97,6 @@ pseudoResults = [{'file': 'img_1', 'detections': [{'category': '2', 'conf': 0.00
                 }
                 for r in test_results
                 ])
-
     ```
 
 
@@ -110,6 +113,15 @@ pseudoResults = [{'file': 'img_1', 'detections': [{'category': '2', 'conf': 0.00
     ```python
     from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
     
+    md_results = pd.DataFrame([
+            {
+                "imageName": r["file"],
+                "max_confidence": r["max_detection_conf"],
+                "category": r["detections"][-1]["category"] if r["detections"] else None
+            }
+            for r in test_results
+            ])
+
     #make Ground truth column for has_animal (1) or not (0)
     images["has_animal"] = (images["tag"] != "vegetation").astype(int)
 
@@ -243,23 +255,25 @@ from megadetector.visualization.visualization_utils import draw_bounding_boxes_o
 
 ??? success "Solution"
 
-    ```python
-    from megadetector.visualization.visualization_utils import draw_bounding_boxes_on_file
+```python
+from megadetector.visualization.visualization_utils import draw_bounding_boxes_on_file
 
-    import random
-    import os
-    random_results = random.sample(results, 30)
+import random
+import os
 
-    crops_dir = results_dir + "/md_visual"
-    os.makedirs(crops_dir, exist_ok=True)
+#sample random images to vizualize
+random_results = random.sample(results, 30)
 
-    for result in random_results:
-        imageName = result["file"]
-        imageBase = os.path.basename(imageName).removesuffix(".JPG")
-        outName = crops_dir + "/" + imageBase + "_mdBoxDrawn.JPG"
-        detections = result["detections"]
-        draw_bounding_boxes_on_file(imageName, outName, detections)
-    ```
+crops_dir = results_dir + "/md_visual"
+os.makedirs(crops_dir, exist_ok=True)
+
+for result in random_results:
+    imageName = result["file"]
+    imageBase = os.path.basename(imageName).removesuffix(".JPG")
+    outName = crops_dir + "/" + imageBase + "_mdBoxDrawn.JPG"
+    detections = result["detections"]
+    draw_bounding_boxes_on_file(imageName, outName, detections)
+```
 
 ??? warning "Results"
     
@@ -283,7 +297,6 @@ The data frame should contain the following information:
 for this, you can use the functions
 
 ```python
-
 import os
 import pandas as pd
 from PIL import Image
